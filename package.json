@@ -1,0 +1,33 @@
+{
+  "name": "pearl-solutions-bot",
+  "version": "1.0.0",
+  "description": "Pearl Solutions Discord bot: generators and utility commands for the Pearl Solutions community.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "download-geocoder-data": "node download_geocoder_data.js",
+    "lint": "find index.js download_geocoder_data.js src scripts -name '*.js' -print0 | xargs -0 -n1 node --check",
+    "check": "node scripts/check.js",
+    "test": "npm run lint && npm run check"
+  },
+  "keywords": [
+    "discord",
+    "bot",
+    "discord.js"
+  ],
+  "author": "Pearl Solutions",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "axios": "^1.12.2",
+    "discord.js": "^14.14.1",
+    "https-proxy-agent": "^7.0.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

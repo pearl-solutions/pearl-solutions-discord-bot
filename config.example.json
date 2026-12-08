@@ -1,0 +1,9 @@
+{
+  "token": "YOUR_DISCORD_BOT_TOKEN",
+  "logChannelId": "",
+  "presence": {
+    "name": "pearl-solutions.eu",
+    "type": 3,
+    "status": "online"
+  }
+}

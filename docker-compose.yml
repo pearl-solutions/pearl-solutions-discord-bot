@@ -1,0 +1,12 @@
+services:
+  bot:
+    build: .
+    image: pearl-solutions-bot
+    container_name: pearl-solutions-bot
+    restart: unless-stopped
+    volumes:
+      - ./config.json:/app/config.json:ro
+      - geocoder_data:/app/geocoder_data
+
+volumes:
+  geocoder_data:

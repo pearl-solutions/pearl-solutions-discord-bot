@@ -1,0 +1,6 @@
+node_modules
+config.json
+geocoder_data
+.git
+.github
+*.md

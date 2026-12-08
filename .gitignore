@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Local configuration (contains the bot token)
+config.json
+.env
+
+# Downloaded BAN address data (see download_geocoder_data.js)
+geocoder_data/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Misc
+*.log
+*.tmp
