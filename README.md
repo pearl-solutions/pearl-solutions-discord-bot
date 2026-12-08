@@ -20,7 +20,11 @@ Discord bot for the Pearl Solutions community: data generators (emails, phone nu
 | `/force_promo_zal` | Prefix promo codes with `FORCE_` |
 | `/shuffle` | Shuffle the lines of up to 10 CSV/TXT files (CSV headers kept) |
 | `/filter` | Filter the lines of a file with a pattern or regex |
+| `/dedupe` | Remove duplicate lines from up to 5 CSV/TXT files (optional Gmail dot/`+tag` normalization) |
+| `/split` | Split a CSV/TXT file into several files, by number of parts or lines per file |
 | `/proxytest` | Test a list of proxies and export the results as CSV |
+| `/proxy_format` | Convert proxies between `ip:port:user:pass`, `user:pass@ip:port`, `http://` and `socks5://` |
+| `/password` | Strong random passwords, or `email:password` pairs from a list of emails (private reply) |
 | `/geocoder` | Addresses within a radius around a French address |
 | `/size_chart` | Convert shoe sizes between EU, US, UK and CM |
 | `/leclerc` | Check E.Leclerc stock for a product EAN |
@@ -90,6 +94,7 @@ src/bot.js                Discord client, presence and event wiring
 src/handlers/             Slash command routing/logging and mention replies
 src/commands/             One file per slash command
 src/services/             External data sources (BAN geocoder, Leclerc API)
+src/utils/                Shared helpers (reading uploaded text files)
 scripts/check.js          CI check: validates every slash command
 download_geocoder_data.js Downloads the BAN address files
 ```

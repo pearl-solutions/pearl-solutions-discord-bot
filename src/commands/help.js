@@ -24,7 +24,16 @@ const COMMANDS_LIST = [
   { name: "size_chart", desc: "Convert shoe sizes between EU, US Men, US Women, UK and CM systems", options: "`size` *(required)* • `from` *(optional, default: EU — choices: EU / US Men / US Women / UK / CM)* • `gender` *(optional, default: men)*" },
   { name: "filter", desc: "Filter lines from a file using a pattern or regex", options: "`file` *(required)* • `pattern` *(required)* • `mode` *(optional, default: contains — choices: contains / starts with / ends with / exact / regex)* • `invert` *(optional)* • `case_sensitive` *(optional)* • `trim` *(optional, default: true)* • `dedupe` *(optional)* • `show_count` *(optional, default: true)*" },
   { name: "leclerc", desc: "Check Leclerc stock for a product by EAN", options: "`ean` *(required)* • `store_id` *(optional, default: 0100-0000)* • `proxy` *(optional, ip:port:user:pass or user:pass@ip:port)*" },
+  { name: "dedupe", desc: "Remove duplicate lines from up to 5 CSV/TXT files (CSV headers are kept, duplicates are checked across all files)", options: "`file` *(required)* • `file2` … `file5` *(optional)* • `merge` *(optional, default: false)* • `case_sensitive` *(optional, default: false)* • `normalize_gmail` *(optional, Gmail dot-trick and +tag variants count as one address)*" },
+  { name: "split", desc: "Split a CSV/TXT file into several smaller files", options: "`file` *(required)* • `parts` *(2-50)* **or** `lines_per_file` • `shuffle` *(optional, default: false)* • `keep_header` *(optional, default: true)*" },
+  { name: "proxy_format", desc: "Convert a list of proxies from one format to another", options: "`to` *(required — choices: ip:port:user:pass / user:pass@ip:port / http:// / socks5://)* • `file` *(optional)* • `proxies` *(optional, pasted list)*" },
+  { name: "password", desc: "Generate strong random passwords, or email:password pairs from a list of emails (only visible to you)", options: "`count` *(optional, default: 10)* • `length` *(optional, default: 16, min: 8)* • `symbols` *(optional, default: true)* • `file` *(optional, emails file)* • `separator` *(optional, default: :)*" },
 ];
+
+// Discord limits: 4096 characters per embed description, 6000 characters and 10 embeds per message.
+const MAX_DESCRIPTION_LENGTH = 4000;
+const MAX_MESSAGE_LENGTH = 5500;
+const MAX_EMBEDS_PER_MESSAGE = 10;
 
 class Help {
   constructor(bot) {
@@ -35,34 +44,74 @@ class Help {
       .setDescription("Display the list of available commands.");
   }
 
+  // Splits the command list into embed descriptions that fit Discord's limits.
+  buildDescriptions() {
+    const descriptions = [];
+    let current = "Here is a brief list and description of the commands offered by Pearl Solutions";
+
+    COMMANDS_LIST.forEach(cmd => {
+      let block = `<a:1217195172828283020:1545740608243761222> **/${cmd.name}**\n- ${cmd.desc}`;
+      if (cmd.options) {
+        block += `\n- Options: ${cmd.options}`;
+      }
+
+      if (current.length + block.length + 2 > MAX_DESCRIPTION_LENGTH) {
+        descriptions.push(current);
+        current = block;
+      } else {
+        current += `\n\n${block}`;
+      }
+    });
+    descriptions.push(current);
+
+    return descriptions;
+  }
+
   async execute(interaction) {
     try {
-      let embedDescription = "Here is a brief list and description of the commands offered by Pearl Solutions";
-
-      COMMANDS_LIST.forEach(cmd => {
-        embedDescription += `\n\n<a:1217195172828283020:1545740608243761222> **/${cmd.name}**\n- ${cmd.desc}`;
-        if (cmd.options) {
-          embedDescription += `\n- Options: ${cmd.options}`;
+      const descriptions = this.buildDescriptions();
+      const embeds = descriptions.map((description, index) => {
+        const embed = { description, color: 0xffffff };
+        if (index === 0) {
+          embed.author = {
+            name: "Pearl Solutions",
+            icon_url: "https://i.ibb.co/fdYpNgWC/Pearl-Solutions-Tavola-disegno-1-03.png"
+          };
+          embed.title = "Pearl Solutions Discord Bot Help";
+          embed.url = "https://pearl-solutions.eu/";
         }
+        if (index === descriptions.length - 1) {
+          embed.footer = {
+            text: "Pearl Solutions Group",
+            icon_url: "https://i.ibb.co/fdYpNgWC/Pearl-Solutions-Tavola-disegno-1-03.png"
+          };
+          embed.timestamp = new Date().toISOString();
+        }
+        return embed;
       });
 
-      const helpEmbed = {
-        author: {
-          name: "Pearl Solutions",
-          icon_url: "https://i.ibb.co/fdYpNgWC/Pearl-Solutions-Tavola-disegno-1-03.png"
-        },
-        title: "Pearl Solutions Discord Bot Help",
-        description: embedDescription,
-        url: "https://pearl-solutions.eu/",
-        color: 0xffffff,
-        footer: {
-          text: "Pearl Solutions Group",
-          icon_url: "https://i.ibb.co/fdYpNgWC/Pearl-Solutions-Tavola-disegno-1-03.png"
-        },
-        timestamp: new Date().toISOString()
-      };
+      // Group the embeds into as few messages as the limits allow.
+      const messages = [];
+      let batch = [];
+      let batchLength = 0;
+      embeds.forEach(embed => {
+        const length = embed.description.length + (embed.title?.length ?? 0)
+          + (embed.author?.name.length ?? 0) + (embed.footer?.text.length ?? 0);
+        if (batch.length > 0 &&
+            (batchLength + length > MAX_MESSAGE_LENGTH || batch.length === MAX_EMBEDS_PER_MESSAGE)) {
+          messages.push(batch);
+          batch = [];
+          batchLength = 0;
+        }
+        batch.push(embed);
+        batchLength += length;
+      });
+      messages.push(batch);
 
-      await interaction.reply({ embeds: [helpEmbed] });
+      await interaction.reply({ embeds: messages[0] });
+      for (const extra of messages.slice(1)) {
+        await interaction.followUp({ embeds: extra });
+      }
     } catch (error) {
       console.error("Help error:", error);
       const errorResponse = {

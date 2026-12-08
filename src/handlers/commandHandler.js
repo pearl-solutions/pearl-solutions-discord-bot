@@ -19,6 +19,10 @@ const Shuffle = require("../commands/shuffle");
 const SizeChart = require("../commands/sizeChart");
 const Filter = require("../commands/filter");
 const Leclerc = require("../commands/leclerc");
+const Dedupe = require("../commands/dedupe");
+const Split = require("../commands/split");
+const ProxyFormat = require("../commands/proxyFormat");
+const Password = require("../commands/password");
 
 class CommandHandler {
   constructor(bot) {
@@ -45,6 +49,10 @@ class CommandHandler {
       new SizeChart(this.bot),
       new Filter(this.bot),
       new Leclerc(this.bot),
+      new Dedupe(this.bot),
+      new Split(this.bot),
+      new ProxyFormat(this.bot),
+      new Password(this.bot),
     ];
 
     commands.forEach((command) => {
