@@ -1,4 +1,4 @@
-> Copyright (c) 2026 Pearl Solutions. All Rights Reserved - proprietary software. See `LICENSE`. Unauthorized copying, distribution, or use is strictly prohibited.
+> Copyright (c) 2026 Pearl Solutions
 
 # Deployment
 

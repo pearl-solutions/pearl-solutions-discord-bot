@@ -17,7 +17,7 @@
     "discord.js"
   ],
   "author": "Pearl Solutions",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "private": true,
   "dependencies": {
     "axios": "^1.12.2",

@@ -1,10 +1,5 @@
 /**
- * Copyright (c) 2026 Pearl Solutions. All Rights Reserved.
- *
- * This source code is proprietary and confidential.
- * Unauthorized copying, distribution, modification, or use of this
- * file, via any medium, is strictly prohibited without prior written
- * authorization from the copyright holder.
+ * Copyright (c) 2026 Pearl Solutions
  */
 
 const { Client, GatewayIntentBits, ActivityType } = require("discord.js");

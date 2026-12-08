@@ -1,4 +1,4 @@
-> Copyright (c) 2026 Pearl Solutions. All Rights Reserved - proprietary software. See `LICENSE`. Unauthorized copying, distribution, or use is strictly prohibited.
+> Copyright (c) 2026 Pearl Solutions
 
 # Pearl Solutions Bot
 
@@ -96,4 +96,4 @@ download_geocoder_data.js Downloads the BAN address files
 
 ## License
 
-Proprietary. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
