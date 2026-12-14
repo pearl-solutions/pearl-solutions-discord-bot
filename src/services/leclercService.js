@@ -139,6 +139,7 @@ function extractItemInfo(item) {
 }
 
 module.exports = {
+  buildAxiosProxy,
   fetchStock,
   extractItemInfo,
 };
