@@ -28,6 +28,7 @@ const COMMANDS_LIST = [
   { name: "split", desc: "Split a CSV/TXT file into several smaller files", options: "`file` *(required)* • `parts` *(2-50)* **or** `lines_per_file` • `shuffle` *(optional, default: false)* • `keep_header` *(optional, default: true)*" },
   { name: "proxy_format", desc: "Convert a list of proxies from one format to another", options: "`to` *(required — choices: ip:port:user:pass / user:pass@ip:port / http:// / socks5://)* • `file` *(optional)* • `proxies` *(optional, pasted list)*" },
   { name: "password", desc: "Generate strong random passwords, or email:password pairs from a list of emails (only visible to you)", options: "`count` *(optional, default: 10)* • `length` *(optional, default: 16, min: 8)* • `symbols` *(optional, default: true)* • `file` *(optional, emails file)* • `separator` *(optional, default: :)*" },
+  { name: "micromania", desc: "Check the exact stock of a Micromania product in every store in France", options: "`product` *(required, URL or product ID)* • `web_stock` *(optional, default: false, also computes the exact online stock)* • `proxy` *(optional, ip:port:user:pass or user:pass@ip:port)*" },
 ];
 
 // Discord limits: 4096 characters per embed description, 6000 characters and 10 embeds per message.

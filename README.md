@@ -28,6 +28,7 @@ Discord bot for the Pearl Solutions community: data generators (emails, phone nu
 | `/geocoder` | Addresses within a radius around a French address |
 | `/size_chart` | Convert shoe sizes between EU, US, UK and CM |
 | `/leclerc` | Check E.Leclerc stock for a product EAN |
+| `/micromania` | Exact per-store stock (and optionally online stock) of a Micromania product |
 
 ## Requirements
 
@@ -93,7 +94,7 @@ index.js                  Entry point (loads config.json, starts the bot)
 src/bot.js                Discord client, presence and event wiring
 src/handlers/             Slash command routing/logging and mention replies
 src/commands/             One file per slash command
-src/services/             External data sources (BAN geocoder, Leclerc API)
+src/services/             External data sources (BAN geocoder, Leclerc API, Micromania)
 src/utils/                Shared helpers (reading uploaded text files)
 scripts/check.js          CI check: validates every slash command
 download_geocoder_data.js Downloads the BAN address files

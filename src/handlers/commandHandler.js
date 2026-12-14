@@ -23,6 +23,7 @@ const Dedupe = require("../commands/dedupe");
 const Split = require("../commands/split");
 const ProxyFormat = require("../commands/proxyFormat");
 const Password = require("../commands/password");
+const Micromania = require("../commands/micromania");
 
 class CommandHandler {
   constructor(bot) {
@@ -53,6 +54,7 @@ class CommandHandler {
       new Split(this.bot),
       new ProxyFormat(this.bot),
       new Password(this.bot),
+      new Micromania(this.bot),
     ];
 
     commands.forEach((command) => {
