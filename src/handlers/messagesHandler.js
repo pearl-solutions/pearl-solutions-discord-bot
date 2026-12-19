@@ -24,7 +24,16 @@ class MessagesHandler {
   }
 
   async handle(message) {
-    if (message.mentions.has(this.bot.client.user) && !message.author.bot) {
+    // Only react to a direct @mention of the bot: by default mentions.has() is
+    // also true for @everyone/@here, for a role the bot holds and for a reply
+    // to one of the bot's messages.
+    const isDirectMention = message.mentions.has(this.bot.client.user, {
+      ignoreEveryone: true,
+      ignoreRoles: true,
+      ignoreRepliedUser: true,
+    });
+
+    if (isDirectMention && !message.author.bot) {
       const response = PING_RESPONSES[Math.floor(Math.random() * PING_RESPONSES.length)];
       message.reply(response);
       return;
